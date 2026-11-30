@@ -47,13 +47,19 @@ const NAV_ITEMS = [
     icon: Search,
     description: 'AI-powered',
   },
+  {
+    label: 'iMessage Demo',
+    href: '/demo/imessage',
+    icon: Bell,
+    description: 'See it in action',
+  },
 ]
 
 export function Sidebar() {
   const pathname = usePathname()
 
   return (
-    <aside className="w-64 fixed left-0 top-0 h-screen border-r border-zinc-800/60 flex flex-col bg-zinc-950/95 backdrop-blur-sm z-40">
+    <aside className="w-64 fixed left-0 top-0 h-screen border-r border-zinc-800/60 hidden lg:flex flex-col bg-zinc-950/95 backdrop-blur-sm z-40">
       {/* Logo */}
       <div className="p-5 border-b border-zinc-800/60">
         <Link href="/feed" className="flex items-center gap-2.5">
@@ -119,9 +125,9 @@ export function Sidebar() {
           <span className="text-xs font-semibold text-indigo-300">Daily Signal Digest</span>
         </div>
         <p className="text-xs text-zinc-500 mb-2">AI briefing delivered every morning.</p>
-        <button className="w-full text-xs py-1.5 rounded-md bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 font-medium transition-colors border border-indigo-600/20">
+        <Link href="/demo/imessage" className="block w-full text-xs py-1.5 rounded-md bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 font-medium transition-colors border border-indigo-600/20 text-center">
           Get iMessage alerts
-        </button>
+        </Link>
       </div>
 
       {/* Bottom nav */}
