@@ -12,16 +12,16 @@ import {
   Settings,
   Star,
   ChevronRight,
+  MessageCircle,
 } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
 
 const NAV_ITEMS = [
   {
-    label: 'Deal Feed',
+    label: 'Today',
     href: '/feed',
     icon: Zap,
-    badge: 'LIVE',
-    description: '300+ deals/day',
+    description: 'Your personalized briefing',
   },
   {
     label: 'Investors',
@@ -48,10 +48,10 @@ const NAV_ITEMS = [
     description: 'AI-powered',
   },
   {
-    label: 'iMessage Demo',
+    label: 'Agent',
     href: '/demo/imessage',
-    icon: Bell,
-    description: 'See it in action',
+    icon: MessageCircle,
+    description: 'iMessage intelligence',
   },
 ]
 
@@ -74,8 +74,8 @@ export function Sidebar() {
       {/* Live indicator */}
       <div className="mx-4 my-3 px-3 py-2 rounded-lg bg-emerald-950/40 border border-emerald-800/30 flex items-center gap-2">
         <div className="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot" />
-        <span className="text-xs text-emerald-400 font-medium">24 deals today</span>
-        <span className="text-xs text-emerald-600 ml-auto">Live</span>
+        <span className="text-xs text-emerald-400 font-medium">Sample data · demo</span>
+        <span className="text-xs text-emerald-600 ml-auto">Beta</span>
       </div>
 
       {/* Navigation */}
@@ -102,11 +102,6 @@ export function Sidebar() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium">{item.label}</span>
-                  {item.badge && (
-                    <span className="text-[9px] font-bold tracking-wider bg-emerald-500/20 text-emerald-400 px-1.5 py-0.5 rounded-full border border-emerald-500/20">
-                      {item.badge}
-                    </span>
-                  )}
                 </div>
                 <p className="text-xs text-zinc-600 group-hover:text-zinc-500 truncate">
                   {item.description}
@@ -126,7 +121,7 @@ export function Sidebar() {
         </div>
         <p className="text-xs text-zinc-500 mb-2">AI briefing delivered every morning.</p>
         <Link href="/demo/imessage" className="block w-full text-xs py-1.5 rounded-md bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 font-medium transition-colors border border-indigo-600/20 text-center">
-          Get iMessage alerts
+          Try iMessage Demo
         </Link>
       </div>
 

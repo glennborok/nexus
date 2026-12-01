@@ -157,21 +157,53 @@ export default async function SharePage({ params }: Props) {
           </div>
         </div>
 
+        {/* Attribution — who shared this */}
+        <div className="flex items-center gap-2 mb-4 px-1">
+          <div className="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shrink-0">
+            <Zap className="w-3 h-3 text-white" />
+          </div>
+          <p className="text-xs text-zinc-500">
+            Shared via <span className="text-zinc-300 font-medium">Nexus</span>
+          </p>
+        </div>
+
+        {/* Follow investor CTA */}
+        {deal.lead_investors.length > 0 && (
+          <div className="rounded-xl border border-indigo-800/40 bg-indigo-950/30 p-4 mb-4">
+            <div className="flex items-start gap-3">
+              <TrendingUp className="w-4 h-4 text-indigo-400 mt-0.5 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <p className="text-sm font-medium text-zinc-200 mb-0.5">
+                  Follow {deal.lead_investors[0]}
+                </p>
+                <p className="text-xs text-zinc-500">
+                  Get notified when they lead their next round
+                </p>
+              </div>
+              <Link
+                href="/investors"
+                className="shrink-0 text-xs font-semibold text-indigo-300 border border-indigo-600/40 rounded-lg px-3 py-1.5 hover:bg-indigo-600/20 transition-colors"
+              >
+                + Follow
+              </Link>
+            </div>
+          </div>
+        )}
+
         {/* Join CTA */}
         <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-5 text-center">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center mx-auto mb-3">
             <Zap className="w-5 h-5 text-white" />
           </div>
-          <h2 className="text-base font-bold text-white mb-1">Get daily deal intelligence</h2>
+          <h2 className="text-base font-bold text-white mb-1">Get your daily deal briefing</h2>
           <p className="text-sm text-zinc-500 mb-4">
-            Follow 300+ deals/day, track investors you care about, and get personalized briefings
-            via iMessage.
+            Follow the investors you care about and get personalized briefings delivered to your phone.
           </p>
           <Link
             href="/feed"
             className="block w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors"
           >
-            Join Nexus — It&apos;s free
+            Set up my briefing — It&apos;s free
           </Link>
           <p className="text-xs text-zinc-600 mt-2">AI-native · iMessage-ready · Built for investors</p>
         </div>

@@ -2,15 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Zap, TrendingUp, Users, Building2, Search } from 'lucide-react'
+import { Sun, Compass, MessageCircle, User } from 'lucide-react'
 import { cn } from '@/lib/utils/cn'
 
 const TABS = [
-  { label: 'Feed', href: '/feed', icon: Zap },
-  { label: 'Investors', href: '/investors', icon: TrendingUp },
-  { label: 'Talent', href: '/talent', icon: Users },
-  { label: 'Companies', href: '/companies', icon: Building2 },
-  { label: 'Search', href: '/search', icon: Search },
+  { label: 'Today', href: '/feed', icon: Sun },
+  { label: 'Discover', href: '/investors', icon: Compass },
+  { label: 'Agent', href: '/demo/imessage', icon: MessageCircle },
+  { label: 'Profile', href: '/talent/1', icon: User },
 ]
 
 export function MobileNav() {
@@ -21,7 +20,7 @@ export function MobileNav() {
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       {TABS.map(({ label, href, icon: Icon }) => {
-        const active = pathname.startsWith(href)
+        const active = pathname === href || (href !== '/feed' && pathname.startsWith(href))
         return (
           <Link
             key={href}
@@ -31,7 +30,10 @@ export function MobileNav() {
               active ? 'text-indigo-400' : 'text-zinc-500 hover:text-zinc-300'
             )}
           >
-            <div className="w-1 h-1 rounded-full mb-0.5" style={{ background: active ? 'rgb(129 140 248)' : 'transparent' }} />
+            <div
+              className="w-1 h-1 rounded-full mb-0.5"
+              style={{ background: active ? 'rgb(129 140 248)' : 'transparent' }}
+            />
             <Icon className="w-5 h-5" />
             <span className="text-[10px] font-medium">{label}</span>
           </Link>
